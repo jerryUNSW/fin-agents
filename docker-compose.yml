@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  fin-agents:
+    build: .
+    container_name: fin-agents
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Persist memory and knowledge base across container restarts
+      - ./memory:/app/memory
+      - ./knowledge/buffett/vectordb:/app/knowledge/buffett/vectordb
+      - ./knowledge/buffett/raw:/app/knowledge/buffett/raw
+      - ./knowledge/buffett/processed:/app/knowledge/buffett/processed
+      - ./logs:/app/logs
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
